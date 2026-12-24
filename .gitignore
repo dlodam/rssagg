@@ -1,3 +1,6 @@
 rssagg
 .env
 thunder-tests/
+.venv/
+.vscode/
+.DS_Store
