@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"time"
 
+	"github.com/dlodam/rssagg/internal/auth"
 	"github.com/dlodam/rssagg/internal/database"
 	"github.com/google/uuid"
 )
@@ -23,11 +24,18 @@ func (apiCfg *apiConfig) handlerCreateUser(w http.ResponseWriter, r *http.Reques
 		return
 	}
 
+	apiKey, err := auth.GenerateAPIKey()
+	if err != nil {
+		respondWithError(w, 500, fmt.Sprintf("Couldn't generate API key: %v", err))
+		return
+	}
+
 	user, err := apiCfg.DB.CreateUser(r.Context(), database.CreateUserParams{
 		ID:        uuid.New(),
 		CreatedAt: time.Now().UTC(),
 		UpdatedAt: time.Now().UTC(),
 		Name:      params.Name,
+		ApiKey:    apiKey,
 	})
 	if err != nil {
 		respondWithError(w, 400, fmt.Sprintf("Couldn't create user %v", err))

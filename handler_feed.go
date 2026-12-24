@@ -24,6 +24,11 @@ func (apiCfg *apiConfig) handlerCreateFeed(w http.ResponseWriter, r *http.Reques
 		return
 	}
 
+	if err := validateFeedURL(params.URL); err != nil {
+		respondWithError(w, 400, fmt.Sprintf("Invalid feed URL: %v", err))
+		return
+	}
+
 	feed, err := apiCfg.DB.CreateFeed(r.Context(), database.CreateFeedParams{
 		ID:        uuid.New(),
 		CreatedAt: time.Now().UTC(),

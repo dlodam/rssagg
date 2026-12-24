@@ -3,8 +3,6 @@ package main
 import (
 	"encoding/xml"
 	"io"
-	"net/http"
-	"time"
 )
 
 type RSSFeed struct {
@@ -25,11 +23,7 @@ type RSSItem struct {
 }
 
 func urlToFeed(url string) (RSSFeed, error) {
-	httpClient := http.Client{
-		Timeout: 10 * time.Second,
-	}
-
-	resp, err := httpClient.Get(url)
+	resp, err := feedClient.Get(url)
 	if err != nil {
 		return RSSFeed{}, err
 	}
